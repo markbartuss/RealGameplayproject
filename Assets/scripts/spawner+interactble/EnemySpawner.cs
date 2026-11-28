@@ -1,16 +1,26 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemySpawner : SpawnerBase
 {
-    [SerializeField] private Transform[] targetPoints = new Transform[10];
+    [SerializeField] private Transform[] spawnPoints = new Transform[10];
 
-    public override GameObject Spawn(GameObject caller)// for spawning enemies
+    [SerializeField] private List<Transform> wayPoints = new List<Transform>();
+
+    public override GameObject Spawn(GameObject caller)
     {
-        int randomIndex = Random.Range(0, targetPoints.Length);//get random location of 10 spawn points
+        int randomIndex = Random.Range(0, spawnPoints.Length);//gets a random number within range of spwan points
 
-        GameObject enemy = base.Spawn(caller);//spawns the enemy
+        Transform spawnPoint = spawnPoints[randomIndex];//sets spawnpoint to the position of the place where random number is 
 
-        enemy.transform.position = targetPoints[randomIndex].position;//sets it to the location of random index 
+        GameObject enemy = Instantiate(prefab, spawnPoint.position, spawnPoint.rotation);//spawns the object/ instatiates it
+
+        StateMachine stateMachine = enemy.GetComponent<StateMachine>();//gets the enemy state machine
+
+        if (stateMachine != null)
+        {
+            stateMachine.SetWaypoints(wayPoints);//set the waypoints that is in statemachine to the waypoints i can set on this
+        }
 
         return enemy;
     }

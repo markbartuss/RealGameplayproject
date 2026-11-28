@@ -11,9 +11,12 @@ public class StateMachine : MonoBehaviour
 
     [SerializeField] List<Transform> waypoints;
 
+    public void SetWaypoints(List<Transform> points) // so i can set waypoint from another place not the prefab as i am spawning enemies
+    {
+        waypoints = points;
+    }
 
     void Start()
-
     {
 
         agent = GetComponent<NavMeshAgent>();
@@ -23,8 +26,6 @@ public class StateMachine : MonoBehaviour
         ChangeState(new PatrolState(this, agent, waypoints));
 
     }
-
-
     void Update()
 
     {
@@ -32,16 +33,12 @@ public class StateMachine : MonoBehaviour
         currentState?.Execute();
 
     }
-
-
     public void ChangeState(State newState)
-
     {
 
         currentState = newState;
 
     }
-
     void OnTriggerEnter(Collider other)
     {
 
@@ -54,4 +51,16 @@ public class StateMachine : MonoBehaviour
         }
 
     }
+    void OnTriggerExit(Collider other)
+    {
+
+        if (other.CompareTag("Player") && currentState is ChaseState)
+        {
+            ChangeState(new PatrolState(this, agent, waypoints));
+
+        }
+
+    }
+
+
 }
