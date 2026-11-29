@@ -4,7 +4,6 @@ using UnityEngine.AI;
 
 public class StateMachine : MonoBehaviour
 {
-
     private NavMeshAgent agent;
 
     private State currentState;

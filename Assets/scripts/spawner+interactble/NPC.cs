@@ -4,7 +4,7 @@ using UnityEngine;
 public class NPC : MonoBehaviour, IInteractable
 {
     public GameObject Object;
-    private Queue<string> dialogueLines = new Queue<string>(); // creates an empty queue
+    private Queue<string> dialogueLines = new Queue<string>(); // creates an empty queue , makes use of queues for dialogue
 
     [SerializeField] private Dialogue dialogue;
     [SerializeField] private string npcName = "fred :";

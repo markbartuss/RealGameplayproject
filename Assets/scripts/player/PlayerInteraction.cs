@@ -27,17 +27,17 @@ public class PlayerInteraction : MonoBehaviour
                 return;
             }
 
-            currentInteractable.Interact();//this makes interact run
+            currentInteractable.Interact();//this makes interact run on the closes interface with interact
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        IInteractable interactable = other.GetComponentInParent<IInteractable>();// sets current interactble to the collider the player is in
+        IInteractable interactable = other.GetComponentInParent<IInteractable>();// sets current interactable to the collider the player is in
 
         if (interactable != null)
         {
-            currentInteractable = interactable;
+            currentInteractable = interactable; // set the current one as the one that the closes with the interact interface
             interactObject = interactable as Component; // set the intractble as an obecjt that i can use
         }
     }
@@ -52,7 +52,7 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    private void ClearInteracts() // clears the interacts by setting them null
+    private void ClearInteracts() // clears the interacts by setting them null, uses it multiple times thats why its a method
     {
         currentInteractable = null;
         interactObject = null;

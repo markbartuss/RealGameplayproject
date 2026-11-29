@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController))]
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour //composition
 {
 
     public InputActionReference move; // actions
@@ -17,7 +17,6 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private LayerMask groundLayer;//ground checking
     [SerializeField] private float groundCheck = 0.15f;
-
     private CharacterController controller;
     private Vector3 velocity = Vector3.zero;
 
