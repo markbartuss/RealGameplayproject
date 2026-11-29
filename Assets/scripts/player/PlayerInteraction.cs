@@ -6,7 +6,7 @@ public class PlayerInteraction : MonoBehaviour
     public InputActionReference interact;
     private IInteractable currentInteractable;//player interaction refrence
     private Component interactObject; //object to interact with 
-
+    
     private void OnEnable()
     {
         interact.action.Enable();
@@ -39,6 +39,7 @@ public class PlayerInteraction : MonoBehaviour
         {
             currentInteractable = interactable; // set the current one as the one that the closes with the interact interface
             interactObject = interactable as Component; // set the intractble as an obecjt that i can use
+
         }
     }
 
@@ -49,6 +50,7 @@ public class PlayerInteraction : MonoBehaviour
         if (interactable == currentInteractable)
         {
             ClearInteracts();
+
         }
     }
 

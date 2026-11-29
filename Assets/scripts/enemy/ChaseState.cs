@@ -4,7 +4,7 @@ using UnityEngine.AI;
 public class ChaseState : State
 {
     private Transform player;
-    private float attackRange = 2f;
+    private float attackRange = 1.2f;
 
     public ChaseState(StateMachine controller, NavMeshAgent agent, Transform player) : base(controller, agent)
     {
